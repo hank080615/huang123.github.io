@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>好師到：家教媒合平台</title>
+<meta name="claude:search" content="家教媒合網站。學生依科目、預算和時段找老師並預約，老師可以刊登資料、接受或拒絕預約，也能用配對演算法一次安排多位學生。">
+<style>
+:root{color-scheme:light;--bg:#eef7f1;--card:#fff;--ink:#143a30;--c:#0f6b52;--on:#fff;--line:#9cc3b3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f241e;--card:#19352d;--ink:#e8f5ee;--c:#72d6b4;--on:#0f241e;--line:#3f6b5c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f241e;--card:#19352d;--ink:#e8f5ee;--c:#72d6b4;--on:#0f241e;--line:#3f6b5c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,"Noto Sans TC",sans-serif}
+main{max-width:720px;margin:auto;padding:20px 16px}
+h1{margin:0;font-size:2.1rem}h2{font-size:1.15rem;margin:20px 0 4px}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;max-width:100%}
+button{cursor:pointer}.go,nav button[aria-pressed=true]{background:var(--c);color:var(--on);border-color:var(--c)}
+nav,form,.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
+form input{flex:1;min-width:110px}
+fieldset{width:100%;border:1px solid var(--line);border-radius:6px}fieldset label{display:inline-block;margin-right:12px}fieldset input{flex:none;min-width:0}
+.card{background:var(--card);border-radius:8px;padding:10px 14px;margin:8px 0;border-left:5px solid var(--c)}
+section[hidden]{display:none}
+.hero{background:var(--c);color:var(--on);border-radius:0 0 28px 28px;padding:24px 20px;margin:-20px -16px 16px}.hero p{margin:0}
+.stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:12px}.stats b{display:block;font-size:1.7rem;line-height:1.2}
+.av{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--c);color:var(--on);font-weight:700;margin-right:10px}
+.bar{display:grid;grid-template-columns:3em 1fr 3em;gap:8px;align-items:center;font-size:.85rem}.bar i{height:7px;background:var(--c);border-radius:4px}
+.tags span{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:0 10px;margin:4px 4px 4px 0;font-size:.85rem}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;background:var(--card);font-size:.85rem}th,td{border:1px solid var(--line);padding:6px;text-align:center;min-width:52px}td.on{background:var(--c);color:var(--on)}
+.wide{max-width:960px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.top{background:var(--card);border-bottom:1px solid var(--line);padding:6px 16px}.logo{font-size:1.6rem;color:var(--c)}#find{flex:1;margin:4px 0}.join{background:var(--c);color:var(--on)}
+.banner{text-align:center;color:#fff;padding:80px 16px 70px;background:repeating-linear-gradient(90deg,transparent 0 118px,#ffffff0d 118px 120px),radial-gradient(circle at 50% 30%,#2f6b58,#102a23)}.banner h1{font-size:clamp(1.6rem,5vw,2.6rem)}
+.cats{display:flex;justify-content:center;flex-wrap:wrap;background:#111b18;padding:8px}.cats button{background:none;border:0;color:#fff;min-width:88px}.cats b{display:block;font-size:1.8rem;line-height:1.4}
+.steps,.about{text-align:center;padding:24px 16px}.steps .wide>div{flex:1;min-width:180px}.steps i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fcc419;color:#111;font-style:normal;margin-right:8px}.steps .stats{justify-content:center}
+.about{background:var(--card)}.grid{max-width:960px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.grid button{padding:0;overflow:hidden}.grid span{display:block;font-size:3.5rem;padding:28px 0;color:#fff}.grid b{display:block;padding:10px}
+</style>
+</head>
+<body>
+<div class="top"><div class="wide"><b class="logo">好師到</b><form id="find"><input id="kw" list="subs" placeholder="想學什麼？例如：英文" aria-label="搜尋科目"><datalist id="subs"></datalist><button>搜尋</button></form><button class="join" id="join">成為老師</button></div></div>
+<div class="banner"><h1>好師到，快速媒合家教</h1><p>說出需求，挑一位最合拍的老師</p></div>
+<div class="cats" id="cats"></div>
+<div class="steps"><h2>三步驟，找到你的老師</h2><div class="wide"><div><i>1</i><b>提出需求</b><p>選科目、預算和時段</p></div><div><i>2</i><b>比較老師</b><p>看價格、年資與評價分數</p></div><div><i>3</i><b>預約上課</b><p>老師確認後排進課表</p></div></div><div class="stats" id="stats"></div></div>
+<main id="app">
+
+<nav></nav>
+<p id="msg" role="status"></p>
+
+<section id="stu">
+ <form id="fs"><input id="sn" placeholder="你的名字" required><select id="ss" aria-label="科目"></select><input id="sb" type="number" min="100" placeholder="每小時預算" value="800" required><select id="st" aria-label="時段"></select><button class="go">找老師</button><button type="button" id="queue">加入一鍵配對</button></form>
+ <fieldset><legend>你在意什麼？拉高代表更重視</legend><label>價格 <input type="range" id="wp" min="0" max="10" value="5"></label><label>年資 <input type="range" id="wy" min="0" max="10" value="5"></label><label>評價 <input type="range" id="wr" min="0" max="10" value="7"></label></fieldset>
+ <div id="found"></div>
+ <h2>我的預約</h2><div id="mine"></div>
+</section>
+
+<section id="tea" hidden>
+ <h2>刊登或更新老師資料</h2>
+ <form id="ft"><input id="tn" placeholder="老師名字" required><select id="ts" aria-label="教學科目"></select><input id="tp" type="number" min="100" placeholder="每小時費用" required><input id="ty" type="number" min="0" max="50" placeholder="教學年資" required><input id="ti" placeholder="自我介紹"><fieldset><legend>可上課時段</legend><div id="slots"></div></fieldset><button class="go">儲存老師資料</button></form>
+ <h2>收到的預約</h2>
+ <div class="row"><select id="me" aria-label="選擇老師身分"></select><button id="edit">編輯資料</button><button id="off">下架</button></div>
+ <div class="stats" id="dash"></div>
+ <div id="inbox"></div>
+ <h2>我的週課表</h2><div class="wrap" id="week"></div>
+</section>
+
+<section id="match" hidden>
+ <p>最大二分配對（增廣路徑）：讓最多學生排到老師，同一時段一位老師只教一人。</p>
+ <div id="wait"></div>
+ <button class="go" id="run">開始配對</button>
+ <div id="log"></div>
+</section>
+<p><small>示範版：資料只存在這個瀏覽器，不同裝置的老師和學生看不到彼此。</small></p>
+</main>
+<div class="about"><h2>熱門科目</h2><p>點一張卡片，直接開始找老師。</p><div class="grid" id="grid"></div></div>
+<script>
+function virtualTeachers(subjects,slots){
+  const sur='黃李吳劉蔡楊許鄭謝郭洪曾邱廖賴周徐蘇葉莊',intro=['耐心打基礎','重視解題思路','上課活潑多練習','升學考試經驗豐富'];
+  return subjects.flatMap((s,i)=>[0,1,2,3].map(k=>({n:'虛擬・'+sur[i*4+k]+'老師',s,p:[450,550,650,750][k],y:[1,3,6,10][k],i:intro[k],t:[slots[k%2],slots[k%2+2],slots[k%2+4]]})));
+}
+function maxMatch(options){
+  const owner=new Map;
+  const assign=(i,seen)=>{
+    for(const o of options[i]){
+      if(seen.has(o))continue;seen.add(o);
+      if(!owner.has(o)||assign(owner.get(o),seen)){owner.set(o,i);return true}
+    }
+    return false;
+  };
+  options.forEach((_,i)=>assign(i,new Set));
+  return owner;
+}
+const $=id=>document.getElementById(id);
+const SUB=['數學','英文','國文','理化','程式設計'];
+const SLOT=['週一晚上','週三晚上','週五晚上','週六早上','週六下午','週日下午'];
+let D={teachers:[{n:'示範・林老師',s:'數學',p:600,y:5,i:'擅長觀念整理',t:['週一晚上','週六早上']},{n:'示範・陳老師',s:'數學',p:450,y:1,i:'大學生家教',t:['週六早上','週日下午']},{n:'示範・王老師',s:'英文',p:700,y:8,i:'會話與考試',t:['週三晚上','週六下午']},{n:'示範・張老師',s:'程式設計',p:800,y:4,i:'Python 入門',t:['週五晚上','週日下午']}],books:[],wait:[]};
+try{D={...D,...JSON.parse(localStorage.getItem('tutor'))}}catch{}
+virtualTeachers(SUB,SLOT).forEach(v=>{if(!D.teachers.some(t=>t.n===v.n))D.teachers.push(v)});
+const save=()=>{try{localStorage.setItem('tutor',JSON.stringify(D))}catch{}};
+const say=t=>$('msg').textContent=t;
+function add(parent,tag,text){const e=document.createElement(tag);e.textContent=text;$(parent).append(e);return e}
+function card(parent,text,buttons=[]){
+  const d=add(parent,'div',text);d.className='card';
+  buttons.forEach(([name,fn])=>{const b=document.createElement('button');b.textContent=name;b.style.marginLeft='8px';b.onclick=fn;d.append(b)});
+}
+const busy=(who,name,time)=>D.books.some(b=>b[who]===name&&b.time===time&&(b.state==='待確認'||b.state==='已確認'));
+const ratings=n=>D.books.filter(b=>b.t===n&&b.r).map(b=>b.r);
+const parts=(t,budget)=>{const r=ratings(t.n);return[['價格',Math.max(0,1-t.p/budget),+$('wp').value],['年資',Math.min(t.y,10)/10,+$('wy').value],['評價',(r.reduce((a,b)=>a+b,12))/(r.length+3)/5,+$('wr').value]]};
+const score=(t,budget)=>{const x=parts(t,budget),w=x.reduce((a,p)=>a+p[2],0)||1;return Math.round(100*x.reduce((a,p)=>a+p[1]*p[2],0)/w)};
+function stats(id,list){$(id).textContent='';list.forEach(([v,k])=>{const d=add(id,'div',k),n=document.createElement('b');n.textContent=v;d.prepend(n)})}
+const candidates=q=>D.teachers.filter(t=>t.s===q.s&&t.p<=q.b&&t.t.includes(q.time)&&!busy('t',t.n,q.time)).sort((a,b)=>score(b,q.b)-score(a,q.b));
+const query=()=>({n:$('sn').value.trim(),s:$('ss').value,b:+$('sb').value,time:$('st').value});
+function book(q,t){
+  if(busy('stu',q.n,q.time)){say('這個時段你已經有預約了。');return}
+  D.books.push({stu:q.n,t:t.n,s:q.s,time:q.time,p:t.p,state:'待確認'});
+  D.wait=D.wait.filter(w=>!(w.n===q.n&&w.time===q.time));
+  save();draw();$('found').textContent='';say('已送出預約，等老師確認。');
+}
+function draw(){
+  stats('stats',[[D.teachers.length,'位老師'],[new Set(D.teachers.map(t=>t.s)).size,'個科目'],[D.books.filter(b=>b.state==='已完成').length,'堂完成']]);
+  ['mine','inbox','wait'].forEach(i=>$(i).textContent='');
+  const current=$('me').value;$('me').textContent='';
+  D.teachers.forEach(t=>$('me').add(new Option(t.n,t.n)));
+  if(D.teachers.some(t=>t.n===current))$('me').value=current;
+  D.books.forEach((b,i)=>{
+    const rate=n=>()=>{b.r=n;b.state='已完成';save();draw()};
+    const acts=b.state==='已完成'?[]:[['取消',()=>{D.books.splice(i,1);save();draw()}]];
+    if(b.state==='已確認')[5,4,3,2,1].forEach(n=>acts.push([`上完給 ${n} 星`,rate(n)]));
+    card('mine',`${b.stu}：${b.time} ${b.s}，${b.t}，$${b.p}／時（${b.state}${b.r?'，'+b.r+' 星':''}）`,acts);
+    if(b.t===$('me').value){
+      const set=v=>()=>{b.state=v;save();draw()};
+      card('inbox',`${b.stu} 想在${b.time}上${b.s}（${b.state}）`,b.state==='待確認'?[['接受',set('已確認')],['拒絕',set('已拒絕')]]:[]);
+    }
+  });
+  const me=D.teachers.find(t=>t.n===$('me').value);$('week').textContent='';
+  if(me){
+    const mine=D.books.filter(b=>b.t===me.n&&b.state!=='已拒絕'),r=ratings(me.n);
+    stats('dash',[[mine.filter(b=>b.state==='待確認').length,'件待確認'],['$'+mine.filter(b=>b.state!=='待確認').reduce((a,b)=>a+b.p,0),'已排與完成收入（每堂 1 小時）'],[r.length?(r.reduce((a,b)=>a+b,0)/r.length).toFixed(1):'尚無',`平均星等（${r.length} 則）`]]);
+    const tb=add('week','table','');
+    ['','早上','下午','晚上'].forEach((period,y)=>{const tr=tb.insertRow();['','一','三','五','六','日'].forEach((day,x)=>{
+      const c=tr.insertCell(),slot='週'+day+period;
+      if(!y||!x){c.textContent=y?period:day;return}
+      const hit=mine.find(b=>b.time===slot&&b.state!=='已完成');
+      c.textContent=hit?hit.stu:me.t.includes(slot)?'空堂':'';if(hit)c.className='on';
+    })});
+  }else $('dash').textContent='';
+  if(!D.books.length)add('mine','p','還沒有預約。');
+  if(!$('inbox').children.length)add('inbox','p','目前沒有預約。');
+  D.wait.forEach((w,i)=>card('wait',`${w.n}：${w.time} ${w.s}，預算 $${w.b}`,[['移除',()=>{D.wait.splice(i,1);save();draw()}]]));
+  if(!D.wait.length)add('wait','p','到「找家教」填好需求，按「加入一鍵配對」。');
+}
+SUB.forEach(s=>{$('ss').add(new Option(s));$('ts').add(new Option(s))});
+SLOT.forEach(s=>{$('st').add(new Option(s));const l=add('slots','label',s),c=document.createElement('input');c.type='checkbox';c.value=s;l.prepend(c)});
+$('fs').onsubmit=e=>{
+  e.preventDefault();say('');const q=query(),list=candidates(q);$('found').textContent='';
+  if(!list.length){add('found','p','沒有符合的老師，試著提高預算或換時段。');return}
+  list.forEach((t,rank)=>{
+    const d=add('found','div','');d.className='card';
+    const put=(tag,text,cls,to=d)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;to.append(e);return e};
+    put('span',t.n.replace(/^(示範|虛擬)・/,'')[0],'av');put('b',`${t.n}　$${t.p}／時`);
+    put('div',`${rank?'':'最推薦。'}年資 ${t.y} 年，${ratings(t.n).length} 則評價。${t.i}`);
+    const tags=put('div','','tags');t.t.forEach(x=>put('span',x,'',tags));
+    parts(t,q.b).forEach(([name,v])=>{const row=put('div','','bar');put('span',name,'',row);put('i','','',row).style.width=v*100+'%';put('span',Math.round(v*100),'',row)});
+    const btn=put('button',`預約 ${q.time}（推薦 ${score(t,q.b)} 分）`,'go');btn.onclick=()=>book(q,t);
+  });
+};
+$('queue').onclick=()=>{
+  if(!$('fs').reportValidity())return;const q=query();
+  if(!q.n||busy('stu',q.n,q.time)){say('請填名字，且該時段不能已有預約。');return}
+  D.wait=D.wait.filter(w=>!(w.n===q.n&&w.time===q.time));D.wait.push(q);save();draw();say('已加入配對名單。');
+};
+$('ft').onsubmit=e=>{
+  e.preventDefault();
+  const t={n:$('tn').value.trim(),s:$('ts').value,p:+$('tp').value,y:+$('ty').value,i:$('ti').value.trim(),t:[...document.querySelectorAll('#slots input:checked')].map(c=>c.value)};
+  if(!t.n||!t.t.length){say('請填名字，並至少勾一個時段。');return}
+  const i=D.teachers.findIndex(x=>x.n===t.n);i<0?D.teachers.push(t):D.teachers[i]=t;
+  save();draw();$('me').value=t.n;draw();e.target.reset();say('老師資料已儲存。');
+};
+$('me').onchange=draw;
+['wp','wy','wr'].forEach(i=>$(i).onchange=()=>{if($('found').children.length)$('fs').requestSubmit()});
+$('edit').onclick=()=>{
+  const t=D.teachers.find(x=>x.n===$('me').value);if(!t)return;
+  $('tn').value=t.n;$('ts').value=t.s;$('tp').value=t.p;$('ty').value=t.y;$('ti').value=t.i;
+  document.querySelectorAll('#slots input').forEach(c=>c.checked=t.t.includes(c.value));
+};
+$('off').onclick=()=>{
+  const n=$('me').value;
+  if(D.books.some(b=>b.t===n&&(b.state==='待確認'||b.state==='已確認'))){say('這位老師還有預約，請先拒絕或取消。');return}
+  D.teachers=D.teachers.filter(t=>t.n!==n);save();draw();say('已下架。');
+};
+$('run').onclick=()=>{
+  $('log').textContent='';if(!D.wait.length)return;
+  const list=D.wait.slice(),options=list.map(q=>candidates(q).map(t=>t.n+'|'+q.time));
+  const done=new Map([...maxMatch(options)].map(([o,i])=>[i,o.split('|')[0]]));
+  list.forEach((q,i)=>{
+    const t=D.teachers.find(x=>x.n===done.get(i));
+    card('log',`${q.n}：候選 ${options[i].length} 位，${t?'配到 '+t.n:'這次沒有配到'}`);
+    if(t&&!busy('stu',q.n,q.time))book(q,t);
+  });
+  say(`配對完成：${done.size} / ${list.length} 位排到老師。`);
+};
+const ICON=['∑','Aa','文','⚗','</>'],HUE=['#2b6cb0','#c05621','#9b2c5a','#2f855a','#553c9a'];
+function go(subject){document.querySelector('nav button').click();if(subject)$('ss').value=subject;$('found').textContent='';$('app').scrollIntoView();$('sn').focus({preventScroll:true})}
+SUB.forEach((n,i)=>{
+  $('subs').append(new Option(n));
+  const c=add('cats','button',n),ic=document.createElement('b');ic.textContent=ICON[i];c.prepend(ic);c.onclick=()=>go(n);
+  const g=add('grid','button',''),top=document.createElement('span'),name=document.createElement('b');top.textContent=ICON[i];top.style.background=HUE[i];name.textContent=n+'家教';g.append(top,name);g.onclick=()=>go(n);
+});
+$('find').onsubmit=e=>{e.preventDefault();const k=$('kw').value.trim(),hit=SUB.find(n=>k&&(n.includes(k)||k.includes(n)));go(hit);say(hit?'已選擇'+hit+'，填好需求後按「找老師」。':'目前的科目有：'+SUB.join('、'))};
+$('join').onclick=()=>{document.querySelectorAll('nav button')[1].click();$('app').scrollIntoView()};
+[['stu','找家教'],['tea','我要當老師'],['match','一鍵配對']].forEach(([id,name],i)=>{
+  const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',!i);
+  b.onclick=()=>{say('');document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('section').forEach(x=>x.hidden=x.id!==id)};
+  document.querySelector('nav').append(b);
+});
+draw();
+</script>
+</body>
+</html>
